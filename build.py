@@ -105,7 +105,7 @@ GAME_TEXT = {
         lead="An ant-colony logic puzzle for iPhone and iPad by exception games.",
         body=[
             "Send signals along rows and columns, move across soil and leaves, and lead every ant to its nest. "
-            "More than sixty handcrafted workshops, a new workshop of the day every day, and sixty secrets hidden among them.",
+            "More than sixty workshops, a new workshop of the day every day, and sixty secrets hidden among them.",
             "Made for the whole family: a hint for when you are stuck, a step-by-step introduction to every new tile, "
             "instructions read aloud for players who cannot read yet, and several players on one device.",
             "No ads, no accounts and no timer on the puzzles. From workshop 6 on, each new workshop sends out one of five "
@@ -141,7 +141,7 @@ GAME_TEXT = {
         lead="Ein Logikrätsel rund um eine Ameisenkolonie für iPhone und iPad, entwickelt von exception games.",
         body=[
             "Senden Sie Signale entlang der Zeilen und Spalten, schicken Sie die Ameisen über Erde und Blätter und "
-            "führen Sie jede zu ihrem Nest. Über sechzig von Hand gestaltete Werkhallen, jeden Tag "
+            "führen Sie jede zu ihrem Nest. Über sechzig Werkhallen, jeden Tag "
             "eine neue Werkhalle des Tages "
             "und sechzig versteckte Geheimnisse.",
             "Für die ganze Familie gemacht: ein Tipp, wenn es nicht weitergeht, eine Schritt-für-Schritt-Einführung "
@@ -156,8 +156,8 @@ GAME_TEXT = {
     "ja": dict(
         lead="exception games による、アリのコロニーを舞台にした iPhone と iPad 向けロジックパズル。",
         body=[
-            "行や列に沿って合図を送り、土や葉っぱの上を進むアリたちを、1匹残らず巣穴へ導きましょう。ひとつずつ手作りした"
-            "60以上の作業場。毎日新しい「今日の作業場」が登場し、作業場には60のひみつが隠れていま"
+            "行や列に沿って合図を送り、土や葉っぱの上を進むアリたちを、1匹残らず巣穴へ導きましょう。"
+            "作業場は60以上。毎日新しい「今日の作業場」が登場し、作業場には60のひみつが隠れていま"
             "す。",
             "家族みんなのために作りました。行き詰まったときはヒントを使えます。新しい種類のマスが出てくると、一歩ず"
             "つ紹介します。まだ字が読めないプレイヤーのために説明を読み上げる機能もあり、1台の端末で何人ものプレイヤ"
@@ -171,7 +171,7 @@ GAME_TEXT = {
         lead="exception games가 만든 iPhone과 iPad용 개미 마을 논리 퍼즐입니다.",
         body=[
             "행과 열을 따라 신호를 보내고, 흙과 나뭇잎 위를 지나 모든 개미를 개미굴로 이끄세요. "
-            "손수 만든 작업장이 60개가 넘고, 매일 새로운 오늘의 작업장이 열리며, 작업장 곳곳에 비밀 "
+            "작업장이 60개가 넘고, 매일 새로운 오늘의 작업장이 열리며, 작업장 곳곳에 비밀 "
             "60개가 숨어 있습니다.",
             "온 가족을 위해 만들었습니다. 막혔을 때 쓸 수 있는 힌트, 새로운 타일이 나올 때마다 차근차근 알려 주는 "
             "안내, 아직 글을 읽지 못하는 플레이어를 위한 설명 읽어 주기 기능이 있고, 기기 한 대로 여러 플레이어가 "
