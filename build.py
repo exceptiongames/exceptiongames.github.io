@@ -13,6 +13,10 @@ if a translation differs (owner decision A of October 14, 2026).
 """
 import html
 import os
+import sys
+
+sys.dont_write_bytecode = True  # no __pycache__ next to the pages
+import parteyka_pages
 
 # (code for lang and hreflang, name in the switcher). The folder is the code in lower case.
 LANGS = [("en", "English"), ("uk", "Українська"), ("ru", "Русский"), ("de", "Deutsch"), ("ja", "日本語"),
@@ -1291,9 +1295,10 @@ SUPPORT_TEXT = {
 
 # ---------------------------------------------------------------- rendering
 
-def url(page, lang):
-    """Site-root-relative path of a page in a language; the folder is the language code in lower case."""
-    return page + ("" if lang == "en" else lang.lower() + "/")
+def url(page, lang, main="en"):
+    """Site-root-relative path of a page in a language; the folder is the language code in lower case. The game's
+    main language has no folder."""
+    return page + ("" if lang == main else lang.lower() + "/")
 
 
 def rel(from_path, to_path):
@@ -1302,23 +1307,29 @@ def rel(from_path, to_path):
     return ("../" * depth) + to_path or "./"
 
 
-def render(page, lang, title, desc, body):
-    here = url(page, lang)
+def render(page, lang, title, desc, body, nav=None, langs=LANGS, main="en", note=None):
+    """A whole page. Ant Foragers needs nothing more; another game gives its own links for the header, its languages,
+    its main language and the note under a translation (the sentence and the words of its link)."""
+    here = url(page, lang, main)
     up = "../" * here.count("/")
     ui = UI[lang]
-    nav = [(GAME, ui["game"]), (PRIVACY, ui["nav_privacy"]), (SUPPORT, ui["support"])]
+    nav = nav or [(GAME, ui["game"]), (PRIVACY, ui["nav_privacy"]), (SUPPORT, ui["support"])]
     nav_html = "\n".join(
-        f'      <a href="{rel(here, url(p, lang))}"{" aria-current=\"page\"" if p == page else ""}>{html.escape(t)}</a>'
+        f'      <a href="{rel(here, url(p, lang, main))}"{" aria-current=\"page\"" if p == page else ""}>{html.escape(t)}</a>'
         for p, t in nav)
     switch = '<span class="globe" aria-hidden="true">🌐</span>' + "".join(
         f'<span aria-current="true">{name}</span>' if code == lang
-        else f'<a href="{rel(here, url(page, code))}" hreflang="{code}" lang="{code}">{name}</a>'
-        for code, name in LANGS)
-    note = "" if lang == "en" else '\n    <p class="translation">' + TRANSLATION_NOTE[lang].format(
-        en=f'<a href="{rel(here, url(page, "en"))}" hreflang="en">{ENGLISH_VERSION[lang]}</a>') + "</p>"
+        else f'<a href="{rel(here, url(page, code, main))}" hreflang="{code}" lang="{code}">{name}</a>'
+        for code, name in langs)
+    if lang == main:
+        note = ""
+    else:
+        sentence, words = note or (TRANSLATION_NOTE[lang], ENGLISH_VERSION[lang])
+        link = f'<a href="{rel(here, url(page, main, main))}" hreflang="{main}">{words}</a>'
+        note = '\n    <p class="translation">' + sentence.format(en=link, main=link) + "</p>"
     alternates = "\n".join(
-        f'  <link rel="alternate" hreflang="{code}" href="https://exceptiongames.github.io/{url(page, code)}">'
-        for code, _ in LANGS)
+        f'  <link rel="alternate" hreflang="{code}" href="https://exceptiongames.github.io/{url(page, code, main)}">'
+        for code, _ in langs)
     return f'''<!doctype html>
 <html lang="{lang}">
 <head>
@@ -1362,11 +1373,11 @@ def render(page, lang, title, desc, body):
 '''
 
 
-def write(page, lang, title, desc, body):
-    path = url(page, lang) + "index.html"
+def write(page, lang, title, desc, body, **game):
+    path = url(page, lang, game.get("main", "en")) + "index.html"
     os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
     with open(path, "w", encoding="utf-8") as f:
-        f.write(render(page, lang, title, desc, body))
+        f.write(render(page, lang, title, desc, body, **game))
 
 
 def write_redirect(old, new, lang):
@@ -1454,4 +1465,4 @@ def build():
 if __name__ == "__main__":
     os.chdir(os.path.dirname(os.path.abspath(__file__)))
     build()
-    print("built", len(LANGS) * 4, "pages and", len(LANGS) * len(OLD_PAGES), "redirects")
+    print("built", len(LANGS) * 4 + parteyka_pages.build(sys.modules[__name__]), "pages and", len(LANGS) * len(OLD_PAGES), "redirects")
