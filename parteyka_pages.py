@@ -277,8 +277,7 @@ SUPPORT_TEXT = {
              "расклады пасьянсов отобраны заранее, чтобы они точно сходились; исключения — паук в четыре масти и "
              "«Часы»."),
             ("Есть ли игра на деньги?",
-             "Нет. В приложении нет ставок, фишек и игровых денег. В покере и блэкджеке очки можно только набрать, "
-             "проиграть их нельзя."),
+             "Нет. В приложении нет ставок, фишек и игровых денег."),
             ("Можно ли играть вдвоём или по интернету?",
              "Нет, соперник только телефон. Зато интернет для игры не нужен."),
             ("Как сменить цвет стола?",
@@ -354,8 +353,7 @@ SUPPORT_TEXT = {
              "four "
              "suits and Clock."),
             ("Is there gambling?",
-             "No. The app has no bets, no chips and no play money. In poker and blackjack points can only be gained, "
-             "never lost."),
+             "No. The app has no bets, no chips and no play money."),
             ("Can two people play, or over the internet?",
              "No, the only opponent is the phone. In return, no internet is needed to play."),
             ("How do I change the colour of the table?",
